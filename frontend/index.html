@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Bíblia Viva</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div>
+          <h1>Minha Bíblia</h1>
+          <p>ARA + Strong</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-page="reader">Leitura</button>
+        <button class="nav-btn" data-page="search">Pesquisa</button>
+        <button class="nav-btn" data-page="strong">Strong</button>
+      </nav>
+
+      <div class="last-reading">
+        <span>Última leitura</span>
+        <strong id="lastReadingLabel">Carregando...</strong>
+      </div>
+    </aside>
+
+    <main class="app">
+      <section class="page active" id="page-reader">
+        <header class="hero">
+          <span>LEITURA</span>
+          <h2 id="chapterTitle">Bíblia</h2>
+        </header>
+
+        <div class="toolbar">
+          <select id="bookSelect"></select>
+          <select id="chapterSelect"></select>
+
+          <button id="prevChapterBtn">Anterior</button>
+          <button id="nextChapterBtn">Próximo</button>
+        </div>
+
+        <article class="reader-card">
+          <div id="versesContainer" class="verses"></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-search">
+        <header class="hero">
+          <span>PESQUISA</span>
+          <h2>Buscar na Bíblia</h2>
+        </header>
+
+        <div class="search-box">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Digite uma palavra ou frase..."
+          />
+          <select id="testamentFilter">
+            <option value="all">Toda a Bíblia</option>
+            <option value="AT">Antigo Testamento</option>
+            <option value="NT">Novo Testamento</option>
+          </select>
+          <button id="searchBtn">Buscar</button>
+        </div>
+
+        <div id="searchResults" class="results"></div>
+      </section>
+
+      <section class="page" id="page-strong">
+        <header class="hero">
+          <span>LÉXICO</span>
+          <h2>Dicionário Strong</h2>
+        </header>
+
+        <div class="search-box">
+          <input
+            id="strongSearchInput"
+            type="text"
+            placeholder="Pesquise por código, original, transliteração ou termo..."
+          />
+          <button id="strongSearchBtn">Buscar</button>
+        </div>
+
+        <div class="strong-layout">
+          <div id="strongResults" class="strong-results"></div>
+          <div id="strongDetails" class="strong-details">
+            <p>Pesquise um termo para ver os verbetes.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="strongPopup" class="strong-popup hidden"></div>
+
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

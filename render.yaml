@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: my-bible
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LT_LOAD_ONLY
+        value: en,pt
+      - key: LT_DISABLE_WEB_UI
+        value: "true"
+      - key: LT_UPDATE_MODELS
+        value: "true"
+      - key: GENERATED_DIR
+        value: /var/data/generated
+

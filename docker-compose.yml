@@ -1,0 +1,39 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    container_name: bible_libretranslate
+    restart: unless-stopped
+    environment:
+      - LT_LOAD_ONLY=en,pt
+      - LT_DISABLE_WEB_UI=true
+      - LT_UPDATE_MODELS=true
+    volumes:
+      - libretranslate_data:/home/libretranslate/.local
+
+  backend:
+    build:
+      context: ./backend
+    container_name: bible_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - LIBRETRANSLATE_URL=http://libretranslate:5000
+    volumes:
+      - generated_data:/app/generated
+    depends_on:
+      - libretranslate
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bible_frontend
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  generated_data:
+  libretranslate_data:
